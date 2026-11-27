@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Калькулятор стоимости монтажа от Библиотеки Креатора">
+<title>Калькулятор монтажа — CREATOR TOOLS</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="./calculator.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div class="page">
+<header class="masthead"><strong>CREATOR TOOLS</strong><span>Библиотека Креатора</span></header>
+<main>
+<div class="intro">
+<h1>Сколько стоит<br>ваш монтаж?</h1>
+<p>Рассчитайте часовую ставку и соберите смету на проект.</p>
+</div>
+<div class="layout">
+<form id="calculator" novalidate>
+<fieldset>
+<legend>Ставка в час</legend>
+<div class="fields" id="monthly-fields"></div>
+<p class="hint">Считайте только часы, которые можете выставить клиентам. Налог считается как процент от выручки.</p>
+</fieldset>
+<fieldset>
+<legend>Время на проект</legend>
+<div class="fields" id="project-fields"></div>
+<p class="hint">Заложите сложность монтажа в часы и учтите согласования и правки.</p>
+</fieldset>
+</form>
+<section class="estimate" aria-labelledby="estimate-title">
+<h2 id="estimate-title">Смета проекта</h2>
+<p class="price" id="price">—</p>
+<dl>
+<div><dt>Часовая ставка</dt><dd id="rate">—</dd></div>
+<div><dt>Время на проект</dt><dd id="hours">—</dd></div>
+<div><dt>Цена без срочности</dt><dd id="base">—</dd></div>
+<div><dt>Доплата за срочность</dt><dd id="extra">—</dd></div>
+</dl>
+<p id="validation" class="message" role="status" hidden></p>
+<button id="copy" type="button" disabled>Скопировать смету <span aria-hidden="true">↗</span></button>
+<label id="manual" hidden>Смета для ручного копирования<textarea id="manual-text" readonly rows="6"></textarea></label>
+<p id="copy-status" class="message" role="status" hidden></p>
+</section>
+</div>
+<p id="storage-status" class="hint" role="status" hidden></p>
+</main>
+</div>
+<noscript>Чтобы пользоваться калькулятором, включите JavaScript.</noscript>
+</body>
+</html>
